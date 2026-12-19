@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="it">
+  <head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NXX9NC6J');</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relazione di valutazione di stabilità</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f0;
+        color: #1f2a22;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 960px;
+        margin: auto;
+        padding: 20px 14px 60px;
+      }
+      .act {
+        font: inherit;
+        padding: 10px 18px;
+        border-radius: 8px;
+        border: 1px solid #2f6b45;
+        background: #fff;
+        color: #1f2a22;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .act.main {
+        background: #2f6b45;
+        color: #fff;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .hint {
+        color: #5d695f;
+      }
+      #doc {
+        background: #fff;
+        color: #111;
+        padding: clamp(16px, 5vw, 48px);
+        border: 1px solid #d5dacf;
+        font:
+          15px/1.5 Georgia,
+          serif;
+        overflow-wrap: anywhere;
+      }
+      #doc h1 {
+        font-size: 22px;
+        margin-top: 0;
+      }
+      #doc h2 {
+        font-size: 17px;
+        margin: 22px 0 8px;
+        border-bottom: 1px solid #999;
+      }
+      #doc table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      #doc th,
+      #doc td {
+        border: 1px solid #999;
+        padding: 5px 7px;
+        text-align: left;
+        vertical-align: top;
+      }
+      #doc input:not([type="checkbox"]) {
+        font: inherit;
+        border: 0;
+        border-bottom: 1px dotted #666;
+        background: none;
+        color: #111;
+        width: 100%;
+      }
+      #doc input[type="number"] {
+        width: 4em;
+      }
+      .prem {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .prem p {
+        margin: 5px 0;
+        flex: 1;
+      }
+      .prem:has([type="checkbox"]:not(:checked)) p {
+        opacity: 0.4;
+        text-decoration: line-through;
+      }
+      @media (max-width: 520px) {
+        #doc {
+          padding: 14px 10px;
+        }
+        #doc table {
+          font-size: 11px;
+        }
+        #doc th,
+        #doc td {
+          padding: 3px;
+        }
+      }
+      #doc th,
+      #doc td {
+        overflow-wrap: normal;
+      }
+      @media print {
+        .tools,
+        .hint,
+        .prem > [type="checkbox"],
+        .prem:has([type="checkbox"]:not(:checked)) {
+          display: none !important;
+        }
+        #doc {
+          border: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXX9NC6J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+      <div class="tools">
+        <a class="act" href="./">← GioTrees</a
+        ><a class="act" href="vtatest.html">← Torna alla scheda</a
+        ><button type="button" class="act main" id="word">Scarica Word</button
+        ><span id="wmsg" role="status"></span>
+      </div>
+      <p class="hint">
+        Bozza da verificare: compila i dati e togli la spunta alle premesse che non valgono per questo caso.
+      </p>
+      <article id="doc">
+        <h1>Relazione di valutazione visiva di stabilità</h1>
+        <h2>Dati dell'incarico</h2>
+        <table>
+          <tr>
+            <th>Committente (Ente)</th>
+            <td><input type="text" data-bind="d_comm" value="" aria-label="Committente (Ente)" /></td>
+          </tr>
+          <tr>
+            <th>Ubicazione</th>
+            <td><input type="text" data-bind="d_luogo" value="" aria-label="Ubicazione" /></td>
+          </tr>
+          <tr>
+            <th>Specie</th>
+            <td><input type="text" data-bind="d_specie" value="" aria-label="Specie" /></td>
+          </tr>
+          <tr>
+            <th>Identificativo pianta</th>
+            <td><input type="text" data-bind="d_id" value="" aria-label="Identificativo pianta" /></td>
+          </tr>
+          <tr>
+            <th>Tecnico incaricato</th>
+            <td><input type="text" data-bind="d_tec" value="" aria-label="Tecnico incaricato" /></td>
+          </tr>
+          <tr>
+            <th>Iscrizione all'Ordine</th>
+            <td><input type="text" data-bind="d_ordine" value="" aria-label="Iscrizione all'Ordine" /></td>
+          </tr>
+          <tr>
+            <th>Data del sopralluogo</th>
+            <td><input type="date" data-bind="d_data" value="" aria-label="Data del sopralluogo" /></td>
+          </tr>
+        </table>
+        <h2>Premesse e limiti di validità</h2>
+        <div class="prem">
+          <input type="checkbox" name="pr_metodo" checked aria-label="Includi questa premessa" />
+          <p>
+            La valutazione è stata condotta con esame visivo da terra (metodo VTA, Visual Tree Assessment). La
+            classe attribuita riguarda la propensione al cedimento strutturale della pianta e non il rischio
+            complessivo, che dipende anche dai bersagli presenti.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_data" checked aria-label="Includi questa premessa" />
+          <p>
+            Il giudizio si riferisce esclusivamente alle condizioni rilevate alla data del sopralluogo. Gli
+            alberi sono organismi viventi e le loro condizioni possono cambiare nel tempo.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_eventi" checked aria-label="Includi questa premessa" />
+          <p>
+            Si declina ogni responsabilità per cedimenti dovuti a eventi eccezionali o imprevedibili, quali
+            trombe d'aria, downburst, nubifragi, nevicate straordinarie, terremoti, incendi o atti di terzi.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_lavori" checked aria-label="Includi questa premessa" />
+          <p>
+            La valutazione decade in caso di scavi, cantieri, modifiche del suolo, potature o altri interventi
+            sulla pianta o nelle sue vicinanze successivi al sopralluogo, se non preventivamente concordati
+            con il tecnico incaricato.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_limiti" checked aria-label="Includi questa premessa" />
+          <p>
+            Non sono state eseguite indagini strumentali. Le parti interne del legno, l'apparato radicale
+            interrato e le porzioni nascoste da vegetazione, terreno o manufatti non sono direttamente
+            ispezionabili.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_quota" checked aria-label="Includi questa premessa" />
+          <p>
+            Non sono state eseguite analisi in quota, in quanto dall'osservazione da terra non sono emersi
+            sintomi evidenti tali da richiederle.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_termine" checked aria-label="Includi questa premessa" />
+          <p>
+            Gli interventi prescritti dovranno essere eseguiti entro
+            <input type="number" name="termine" value="24" min="1" aria-label="Mesi per eseguire i lavori" />
+            mesi dalla data del sopralluogo, fatte salve le urgenze indicate nel presente documento.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_supervisione" checked aria-label="Includi questa premessa" />
+          <p>
+            I lavori dovranno essere eseguiti da personale qualificato e sotto la supervisione del tecnico
+            sottoscritto. In caso contrario il tecnico non risponde dell'esito degli interventi.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_rischio" checked aria-label="Includi questa premessa" />
+          <p>
+            Nessuna valutazione può escludere del tutto la possibilità di un cedimento: il rischio zero non
+            esiste.
+          </p>
+        </div>
+        <div class="prem">
+          <input type="checkbox" name="pr_segnala" checked aria-label="Includi questa premessa" />
+          <p>
+            Il committente è tenuto a segnalare tempestivamente ogni variazione delle condizioni della pianta
+            o del sito e a richiedere una nuova valutazione.
+          </p>
+        </div>
+        <div id="dyn"></div>
+        <h2>Firma</h2>
+        <p>Luogo e data: ______________________</p>
+        <p>Il tecnico incaricato (timbro e firma): ______________________</p>
+      </article>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js" defer></script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        KEY = "vta-bozza-2";
+      const leggi = (k) => {
+        try {
+          return JSON.parse(localStorage.getItem(k));
+        } catch (x) {
+          return null;
+        }
+      };
+      const S = leggi("vta-rapporto"),
+        B = leggi(KEY) || {};
+      const scrivi = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(B));
+        } catch (x) {
+          $("wmsg").textContent = "Modifiche non salvate.";
+        }
+      };
+      const el = (tag, t, p) => {
+        const e = document.createElement(tag);
+        if (t !== undefined) e.textContent = t;
+        p.append(e);
+        return e;
+      };
+      function tabella(p, R) {
+        const t = el("table", undefined, p);
+        R.forEach((r, i) => {
+          const tr = el("tr", undefined, t);
+          r.forEach((c) => el(i ? "td" : "th", c, tr));
+        });
+      }
+      const chiave = (i) => i.dataset.bind || i.name;
+
+      document.querySelectorAll("#doc input").forEach((i) => {
+        const k = chiave(i);
+        if (k in B) {
+          if (i.type === "checkbox") i.checked = B[k];
+          else i.value = B[k];
+        }
+      });
+      const data = document.querySelector("[data-bind=d_data]");
+      if (!data.value) {
+        data.value = new Date().toLocaleDateString("sv");
+        B.d_data = data.value;
+        scrivi();
+      }
+      $("doc").addEventListener("input", (e) => {
+        const i = e.target;
+        B[chiave(i)] = i.type === "checkbox" ? i.checked : i.value;
+        scrivi();
+      });
+
+      // nel Contesto il valore è una distanza, altrove un'altezza da terra
+      const posiz = (r) => (!r.h ? "-" : r.dist ? "a " + r.h + " m di distanza" : r.h + " m da terra");
+
+      function rapporto() {
+        const d = $("dyn"),
+          R = S.righe;
+        el("h2", "Valutazione complessiva", d);
+        tabella(d, [
+          ["Categoria", "Nuova valutazione entro"],
+          [
+            S.cat ? S.cat + " (" + S.catNome + ")" : "non indicata",
+            S.cat === "D" ? "non prevista: abbattimento" : S.mesi ? S.mesi + " mesi" : "non indicato",
+          ],
+        ]);
+        el("h2", "Problemi rilevati, in ordine di priorità", d);
+        const P = R.filter((r) => r.voto).sort((a, b) => b.voto - a.voto),
+          G = ["", "Lieve", "Moderato", "Grave", "Gravissimo"];
+        if (P.length)
+          tabella(d, [
+            ["Priorità", "Sezione", "Problema", "Posizione", "Nota"],
+            ...P.map((r) => [
+              r.voto + " · " + G[r.voto],
+              r.sez,
+              r.prob,
+              posiz(r),
+              r.nota || "-",
+            ]),
+          ]);
+        else el("p", "Nessun problema segnalato.", d);
+        const extra = R.filter((r) => !r.voto && (r.nota || r.h));
+        if (extra.length) {
+          el("h2", "Osservazioni senza voto", d);
+          tabella(d, [
+            ["Sezione", "Voce", "Posizione", "Nota"],
+            ...extra.map((r) => [r.sez, r.prob, posiz(r), r.nota || "-"]),
+          ]);
+        }
+        const ST = S.strum || [];
+        el("h2", "Rilevazioni strumentali", d);
+        if (ST.length) tabella(d, [["Indagine", "Esito"], ...ST.map(([n, e]) => [n, e || "-"])]);
+        else el("p", "Nessuna indagine strumentale eseguita.", d);
+        const vuote = S.sezioni.filter((n) => !R.some((r) => r.sez === n && r.voto));
+        if (vuote.length) el("p", "Sezioni senza problemi segnalati: " + vuote.join(", ") + ".", d);
+        const N = S.note.filter((x) => x[1]);
+        if (S.finali) N.push(["Note generali", S.finali]);
+        if (N.length) {
+          el("h2", "Note", d);
+          tabella(d, [["Ambito", "Nota"], ...N]);
+        }
+        el("h2", "Interventi suggeriti", d);
+        el("p", S.interventi || "Nessun intervento indicato.", d).style.whiteSpace = "pre-line";
+        // "Non sono state eseguite indagini strumentali": vale solo se non ne è stata eseguita nessuna
+        if (!("pr_limiti" in B)) document.querySelector("[name=pr_limiti]").checked = !ST.length;
+        if (!("pr_quota" in B))
+          document.querySelector("[name=pr_quota]").checked = !R.some(
+            (r) => r.voto >= 3 && ["Fusto", "Castello", "Chioma"].includes(r.sez),
+          );
+      }
+      if (S) rapporto();
+      else {
+        el("p", 'Nessun dato: apri la scheda, compilala e scegli "Usa template 1".', $("dyn"));
+        $("word").disabled = true;
+      }
+
+      $("word").onclick = () => {
+        if (!window.docx) {
+          $("wmsg").textContent = "Libreria Word non caricata.";
+          return;
+        }
+        const D = docx,
+          testo = (n) =>
+            n.nodeType === 3
+              ? n.data
+              : n.tagName === "INPUT"
+                ? n.type === "date"
+                  ? n.value.split("-").reverse().join("/")
+                  : n.value
+                : [...n.childNodes].map(testo).join("");
+        const par = (t, o) =>
+          new D.Paragraph({
+            children: t.split("\n").map((r, i) => new D.TextRun({ text: r, break: i ? 1 : 0 })),
+            spacing: { after: 120 },
+            ...o,
+          });
+        const blocchi = (box) =>
+          [...box.children].flatMap((e) => {
+            if (e.id === "dyn") return blocchi(e);
+            if (e.className === "prem")
+              return e.querySelector("[type=checkbox]").checked
+                ? [par(testo(e.querySelector("p")), { bullet: { level: 0 } })]
+                : [];
+            if (e.tagName === "TABLE")
+              return [
+                new D.Table({
+                  width: { size: 100, type: "pct" },
+                  rows: [...e.rows].map(
+                    (r) =>
+                      new D.TableRow({
+                        children: [...r.cells].map((c) => new D.TableCell({ children: [par(testo(c))] })),
+                      }),
+                  ),
+                }),
+              ];
+            return [
+              par(
+                testo(e),
+                e.tagName === "H1"
+                  ? { heading: D.HeadingLevel.HEADING_1 }
+                  : e.tagName === "H2"
+                    ? { heading: D.HeadingLevel.HEADING_2 }
+                    : {},
+              ),
+            ];
+          });
+        D.Packer.toBlob(new D.Document({ sections: [{ children: blocchi($("doc")) }] }))
+          .then((b) => {
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(b);
+            a.download = "relazione-stabilita.docx";
+            a.click();
+          })
+          .catch(() => ($("wmsg").textContent = "Download non riuscito."));
+      };
+      addEventListener("pageshow", (e) => {
+        if (e.persisted) location.reload();
+      });
+    </script>
+  <script src="../track.js"></script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NXX9NC6J');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GioTrees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: barra origine dati in alto, sotto due colonne: lista filtrabile a sinistra, matrice a destra. Una colonna sotto 980px. */
+:root {
+  --bg: #f3f5f1;
+  --panel: #fbfcfa;
+  --ink: #1d2a24;
+  --muted: #5d6b63;
+  --line: #d6ddd5;
+  --accent: #2f6b4f;
+  --accent-ink: #ffffff;
+  --bark: #8a5a3c;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a17; --panel: #1b231f; --ink: #e5ece7; --muted: #99a79e; --line: #2f3b35;
+    --accent: #6fbf93; --accent-ink: #0f1713; --bark: #d19a78; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a17; --panel: #1b231f; --ink: #e5ece7; --muted: #99a79e; --line: #2f3b35;
+  --accent: #6fbf93; --accent-ink: #0f1713; --bark: #d19a78; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+body { padding: 20px 16px 40px; }
+.wrap { max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 19px; margin: 0; }
+.sub { color: var(--muted); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 10px; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 500; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=text], input[type=number], select { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 5px 8px; min-width: 0; }
+
+/* origine dati */
+details.src > summary { cursor: pointer; font-weight: 500; }
+.src-body { display: grid; gap: 10px; margin-top: 12px; }
+.src-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.src-row input[type=text] { flex: 1 1 320px; }
+.status { font-size: 13px; color: var(--muted); }
+.status.err { color: #b3261e; }
+:root[data-theme="dark"] .status.err { color: #ff8a80; }
+
+/* due colonne */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+
+/* filtri */
+.filters-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.filters-bar input[type=text] { flex: 1 1 200px; width: auto; }
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; padding: 12px; background: var(--bg); border-radius: 8px; max-height: 260px; overflow: auto; }
+.filters[hidden] { display: none; }
+.f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.f > label, .f > .lab { font-size: 12px; color: var(--muted); font-weight: 500; }
+.f .range { display: flex; gap: 4px; }
+.f details { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; }
+.f summary { cursor: pointer; padding: 5px 8px; font-size: 14px; list-style: none; display: flex; justify-content: space-between; gap: 6px; }
+.f summary::after { content: "▾"; color: var(--muted); }
+.f .opts { padding: 4px 8px 8px; display: flex; flex-direction: column; gap: 3px; max-height: 170px; overflow: auto; border-top: 1px solid var(--line); }
+.f .opts label { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.f.on > .lab, .f.on > label { color: var(--accent); }
+
+/* lista */
+.listhead { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.listhead .btns { display: flex; gap: 6px; }
+ul.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ul.items li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+ul.items li:first-child { border-top: 0; }
+ul.items li.off { opacity: .55; }
+ul.items input[type=checkbox] { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--accent); }
+.sci { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 16px; }
+.vul { color: var(--bark); font-weight: 500; margin-left: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.chip { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); background: var(--bg); }
+.chip b { color: var(--ink); font-weight: 500; }
+.chip.yes { border-color: var(--accent); color: var(--accent); }
+.empty { padding: 28px 12px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+.pager { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-items: center; margin-top: 12px; }
+.pager button { min-width: 32px; }
+.pager button.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* matrice */
+.axes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+@media (max-width: 480px) { .axes { grid-template-columns: 1fr; } }
+.mwrap { overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.m { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table.m th, table.m td { border: 1px solid var(--line); padding: 0; text-align: center; }
+table.m thead th { background: var(--bg); font-weight: 500; font-size: 13px; padding: 6px 8px; position: sticky; top: 0; }
+table.m tbody th { background: var(--bg); font-weight: 500; font-size: 13px; padding: 6px 10px; text-align: left; white-space: nowrap; position: sticky; left: 0; }
+table.m .corner { font-size: 11px; color: var(--muted); font-weight: 400; text-align: left; }
+table.m td button { display: block; width: 100%; min-width: 56px; height: 48px; border: 0; border-radius: 0; background: transparent; font-weight: 600; font-size: 15px; }
+table.m td button.zero { color: var(--line); font-weight: 400; cursor: default; }
+table.m td button.hi { color: var(--accent-ink); }
+table.m td button.sel { outline: 2px solid var(--ink); outline-offset: -3px; }
+table.m td.tot, table.m th.tot { background: var(--bg); color: var(--muted); font-size: 12px; padding: 6px 8px; }
+.cell-detail { margin-top: 12px; }
+.cell-detail h3 { font-size: 14px; margin: 0 0 6px; font-weight: 500; }
+.cell-detail ul { margin: 0; padding-left: 18px; columns: 2 200px; }
+.legend { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXX9NC6J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<style>
+.gt-top{max-width:var(--gt-w,960px);margin:0 auto;padding:12px 16px 0;box-sizing:border-box}
+.gt-back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;color:inherit;text-decoration:none;font:500 14px/1.2 system-ui,sans-serif}
+.gt-back:hover{border-color:currentColor}
+@media print{.gt-top{display:none}}
+</style>
+<nav class="gt-top" style="--gt-w:1500px"><a class="gt-back" href="./">← GioTrees</a></nav>
+<div class="wrap">
+  <header>
+    <h1>Atlante degli alberi</h1>
+    <div class="sub" id="datasetInfo"></div>
+  </header>
+
+  <details class="panel src" id="srcPanel">
+    <summary>Origine dei dati</summary>
+    <div class="src-body">
+      <div class="src-row">
+        <input type="text" id="sheetUrl" placeholder="Link al Google Sheet (condiviso con chiunque abbia il link, oppure pubblicato sul web)" aria-label="Link al Google Sheet">
+        <button class="primary" id="btnLoad">Carica dal foglio</button>
+      </div>
+      <div class="src-row">
+        <label for="fileCsv" class="status">Oppure carica un file CSV:</label>
+        <input type="file" id="fileCsv" accept=".csv,text/csv">
+        <button id="btnDemo">Ripristina elenco iniziale</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="status">La prima riga del foglio contiene i nomi delle colonne. Il tipo di ogni colonna è riconosciuto da solo: Sì/No diventa un filtro a tre stati, i numeri un intervallo, i testi con pochi valori diversi una scelta multipla, gli altri una ricerca testuale.</div>
+    </div>
+  </details>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="hList">
+      <div class="panel-head"><h2 id="hList">Specie</h2></div>
+      <div class="filters-bar">
+        <input type="text" id="q" placeholder="Cerca in tutte le colonne" aria-label="Cerca in tutte le colonne">
+        <button id="btnToggleFilters" aria-expanded="true">Filtri</button>
+        <button id="btnReset">Azzera filtri</button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="listhead">
+        <span id="selCount"></span>
+        <span class="btns"><button id="btnAll">Seleziona tutte</button><button id="btnNone">Deseleziona tutte</button></span>
+      </div>
+      <ul class="items" id="items"></ul>
+      <div class="pager" id="pager"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="hMat">
+      <div class="panel-head"><h2 id="hMat">Matrice</h2><span class="sub" id="matInfo"></span></div>
+      <div class="axes">
+        <div class="f"><label for="axY">Righe</label><select id="axY"></select></div>
+        <div class="f"><label for="axX">Colonne</label><select id="axX"></select></div>
+      </div>
+      <div class="mwrap" id="matrix"></div>
+      <div class="legend" id="legend"></div>
+      <div class="cell-detail" id="cellDetail"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ---------- Configurazione ----------
+   Per caricare un foglio di default, incolla qui il link. Lasciato vuoto, la pagina parte con l'elenco iniziale. */
+const DEFAULT_SHEET_URL = "";
+
+const PAGE_SIZE = 10;
+const MAX_CAT_VALUES = 15;
+const BOOL_TRUE = new Set(["si", "sì", "yes", "true", "vero", "s"]);
+const BOOL_FALSE = new Set(["no", "false", "falso", "n"]);
+const EMPTY = "—";
+
+/* ---------- Elenco iniziale ---------- */
+const DEMO_CSV = `Nome scientifico,Nome volgare,Genere,Specie,Gruppo,Tipologia foglie,Persistenza,Numero foglie per nodo,Fotoperiodo,Tipologia frutti,Esigenza di luce,Altezza max (m),Allergenico,Edule,Autoctona
+Platanus occidentalis,Platano americano,Platanus,occidentalis,Latifoglia,Lobate,Caducifoglia,1,Neutro,Achenio,Sole,40,Sì,No,No
+Platanus orientalis,Platano orientale,Platanus,orientalis,Latifoglia,Lobate,Caducifoglia,1,Neutro,Achenio,Sole,30,Sì,No,
+Platanus x acerifolia,Platano comune,Platanus,x acerifolia,Latifoglia,Lobate,Caducifoglia,1,Neutro,Achenio,Sole,35,Sì,No,No
+Betula pendula,Betulla bianca,Betula,pendula,Latifoglia,Intere,Caducifoglia,1,Giorno lungo,Samara,Sole,25,Sì,No,Sì
+Betula papyrifera,Betulla da carta,Betula,papyrifera,Latifoglia,Intere,Caducifoglia,1,Giorno lungo,Samara,Sole,30,Sì,No,No
+Magnolia grandiflora,Magnolia,Magnolia,grandiflora,Latifoglia,Intere,Sempreverde,1,Neutro,Follicolo,Sole,25,No,No,No
+Liriodendron tulipifera,Albero dei tulipani,Liriodendron,tulipifera,Latifoglia,Lobate,Caducifoglia,1,Giorno lungo,Samara,Sole,50,No,No,No
+Fraxinus excelsior,Frassino maggiore,Fraxinus,excelsior,Latifoglia,Composte,Caducifoglia,2,,Samara,Sole,40,Sì,No,Sì
+Fraxinus ornus,Orniello,Fraxinus,ornus,Latifoglia,Composte,Caducifoglia,2,,Samara,Sole,20,Sì,No,Sì
+Fraxinus angustifolia,Frassino ossifillo,Fraxinus,angustifolia,Latifoglia,Composte,Caducifoglia,2,,Samara,Sole,25,Sì,No,Sì
+Acer campestre,Acero campestre,Acer,campestre,Latifoglia,Lobate,Caducifoglia,2,,Disamara,Mezz'ombra,20,No,No,Sì
+Acer platanoides,Acero riccio,Acer,platanoides,Latifoglia,Lobate,Caducifoglia,2,,Disamara,Mezz'ombra,30,No,No,Sì
+Acer pseudoplatanus,Acero di monte,Acer,pseudoplatanus,Latifoglia,Lobate,Caducifoglia,2,,Disamara,Mezz'ombra,35,No,No,Sì
+Acer negundo,Acero americano,Acer,negundo,Latifoglia,Composte,Caducifoglia,2,,Disamara,Sole,20,Sì,No,No
+Acer saccharinum,Acero argentato,Acer,saccharinum,Latifoglia,Lobate,Caducifoglia,2,,Disamara,Sole,30,Sì,No,No
+Ailanthus altissima,Ailanto,Ailanthus,altissima,Latifoglia,Composte,Caducifoglia,1,,Samara,Sole,25,Sì,No,No
+Robinia pseudoacacia,Robinia,Robinia,pseudoacacia,Latifoglia,Composte,Caducifoglia,1,,Legume,Sole,25,No,No,No
+Gleditsia triacanthos,Spino di Giuda,Gleditsia,triacanthos,Latifoglia,Composte,Caducifoglia,1,,Legume,Sole,30,No,No,No
+Styphnolobium japonicum,Sofora,Styphnolobium,japonicum,Latifoglia,Composte,Caducifoglia,1,,Legume,Sole,25,No,No,No
+Cercis siliquastrum,Albero di Giuda,Cercis,siliquastrum,Latifoglia,Intere,Caducifoglia,1,,Legume,Sole,10,No,No,
+Albizia julibrissin,Gaggia di Costantinopoli,Albizia,julibrissin,Latifoglia,Composte,Caducifoglia,1,,Legume,Sole,10,No,No,No
+Tilia cordata,Tiglio selvatico,Tilia,cordata,Latifoglia,Intere,Caducifoglia,1,,Nucula,Mezz'ombra,30,No,No,Sì
+Tilia platyphyllos,Tiglio nostrano,Tilia,platyphyllos,Latifoglia,Intere,Caducifoglia,1,,Nucula,Mezz'ombra,35,No,No,Sì
+Tilia x europaea,Tiglio comune,Tilia,x europaea,Latifoglia,Intere,Caducifoglia,1,,Nucula,Mezz'ombra,40,No,No,
+Tilia tomentosa,Tiglio argentato,Tilia,tomentosa,Latifoglia,Intere,Caducifoglia,1,,Nucula,Sole,30,No,No,No
+Quercus robur,Farnia,Quercus,robur,Latifoglia,Lobate,Caducifoglia,1,,Ghianda,Sole,40,Sì,No,Sì
+Quercus petraea,Rovere,Quercus,petraea,Latifoglia,Lobate,Caducifoglia,1,,Ghianda,Sole,40,Sì,No,Sì
+Quercus pubescens,Roverella,Quercus,pubescens,Latifoglia,Lobate,Caducifoglia,1,,Ghianda,Sole,20,Sì,No,Sì
+Quercus cerris,Cerro,Quercus,cerris,Latifoglia,Lobate,Caducifoglia,1,,Ghianda,Sole,35,Sì,No,Sì
+Quercus ilex,Leccio,Quercus,ilex,Latifoglia,Intere,Sempreverde,1,,Ghianda,Mezz'ombra,25,Sì,No,Sì
+Quercus rubra,Quercia rossa,Quercus,rubra,Latifoglia,Lobate,Caducifoglia,1,,Ghianda,Sole,30,Sì,No,No
+Juglans regia,Noce comune,Juglans,regia,Latifoglia,Composte,Caducifoglia,1,,Drupa,Sole,30,Sì,Sì,No
+Juglans nigra,Noce nero,Juglans,nigra,Latifoglia,Composte,Caducifoglia,1,,Drupa,Sole,35,Sì,Sì,No`;
+
+/* ---------- Utilità ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") e.className = v;
+    else if (k === "checked" || k === "value" || k === "disabled" || k === "hidden") e[k] = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+const $ = s => document.querySelector(s);
+const fmt = x => Number.isInteger(x) ? String(x) : x.toFixed(1);
+const isNum = x => /^-?\d+([.,]\d+)?$/.test(x);
+const collator = new Intl.Collator("it", { numeric: true, sensitivity: "base" });
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  text = text.replace(/^﻿/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cur); rows.push(row); row = []; cur = "";
+    } else cur += c;
+  }
+  if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+/* ---------- Modello dati ---------- */
+let M = null;           // { cols, rows }
+let F = {};             // stato filtri per colonna
+let Q = "";             // ricerca globale
+let filtered = [];      // righe che passano i filtri
+let sel = new Set();    // id delle righe selezionate (sempre sottoinsieme di filtered)
+let page = 1;
+let cellSel = null;
+
+function buildModel(table) {
+  const heads = table[0].map(s => s.trim());
+  const body = table.slice(1).filter(r => r.some(c => c.trim() !== ""));
+  const rows = body.map((_, i) => ({ id: i, v: {}, n: {}, b: {} }));
+  const cols = [];
+  heads.forEach((name, ci) => {
+    if (!name) return;
+    const raw = body.map(r => (r[ci] ?? "").trim());
+    const ne = raw.filter(x => x !== "");
+    if (!ne.length) return;
+    const distinct = [...new Set(ne)];
+    let type;
+    if (ne.every(x => BOOL_TRUE.has(x.toLowerCase()) || BOOL_FALSE.has(x.toLowerCase()))) type = "bool";
+    else if (ne.every(isNum)) type = "num";
+    else if (distinct.length > MAX_CAT_VALUES || (distinct.length === ne.length && ne.length > 8)) type = "text";
+    else type = "cat";
+    const col = { name, type };
+    if (type === "cat") col.values = distinct.sort(collator.compare);
+    if (type === "num") {
+      const nums = ne.map(x => parseFloat(x.replace(",", ".")));
+      col.min = Math.min(...nums); col.max = Math.max(...nums);
+    }
+    raw.forEach((x, i) => {
+      const r = rows[i];
+      r.v[name] = x;
+      if (type === "bool") r.b[name] = x === "" ? null : BOOL_TRUE.has(x.toLowerCase());
+      if (type === "num") r.n[name] = x === "" ? null : parseFloat(x.replace(",", "."));
+    });
+    cols.push(col);
+  });
+  if (!cols.length) throw new Error("Il foglio non contiene colonne con dati.");
+  return { cols, rows };
+}
+
+function initFilterState() {
+  F = {};
+  for (const c of M.cols) {
+    F[c.name] = c.type === "bool" ? "" : c.type === "num" ? { min: "", max: "" } : c.type === "cat" ? new Set() : "";
+  }
+  Q = "";
+}
+
+function matches(r) {
+  if (Q) {
+    const q = Q.toLowerCase();
+    if (!M.cols.some(c => r.v[c.name].toLowerCase().includes(q))) return false;
+  }
+  for (const c of M.cols) {
+    const f = F[c.name], n = c.name;
+    if (c.type === "bool") {
+      if (f === "si" && r.b[n] !== true) return false;
+      if (f === "no" && r.b[n] !== false) return false;
+    } else if (c.type === "num") {
+      const x = r.n[n];
+      if (f.min !== "" && (x == null || x < f.min)) return false;
+      if (f.max !== "" && (x == null || x > f.max)) return false;
+    } else if (c.type === "cat") {
+      if (f.size && !f.has(r.v[n])) return false;
+    } else if (f && !r.v[n].toLowerCase().includes(f.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function filterActive(c) {
+  const f = F[c.name];
+  if (c.type === "bool") return f !== "";
+  if (c.type === "num") return f.min !== "" || f.max !== "";
+  if (c.type === "cat") return f.size > 0;
+  return f !== "";
+}
+
+/* ---------- Filtri (costruiti una volta per dataset) ---------- */
+function buildFilters() {
+  const box = $("#filters");
+  box.replaceChildren();
+  M.cols.forEach((c, i) => {
+    const id = "f" + i;
+    let ctl, labelEl;
+    if (c.type === "bool") {
+      labelEl = h("label", { for: id }, c.name);
+      ctl = h("select", { id, onchange: e => { F[c.name] = e.target.value; onFilter(); } },
+        h("option", { value: "" }, "Tutti"), h("option", { value: "si" }, "Sì"), h("option", { value: "no" }, "No"));
+    } else if (c.type === "num") {
+      labelEl = h("span", { class: "lab" }, `${c.name} (${fmt(c.min)}–${fmt(c.max)})`);
+      const mk = (key, ph) => h("input", { type: "number", step: "any", placeholder: ph, "aria-label": `${c.name} ${ph}`,
+        oninput: e => { F[c.name][key] = e.target.value === "" ? "" : parseFloat(e.target.value); onFilter(); } });
+      ctl = h("div", { class: "range" }, mk("min", "min"), mk("max", "max"));
+    } else if (c.type === "cat") {
+      labelEl = h("span", { class: "lab" }, c.name);
+      const summ = h("span", {}, "Tutti");
+      c.summ = summ;
+      ctl = h("details", {}, h("summary", {}, summ),
+        h("div", { class: "opts" }, c.values.map((v, k) => {
+          const oid = `${id}_${k}`;
+          return h("label", { for: oid }, h("input", { type: "checkbox", id: oid, onchange: e => {
+            if (e.target.checked) F[c.name].add(v); else F[c.name].delete(v);
+            summ.textContent = F[c.name].size ? `${F[c.name].size} scelti` : "Tutti";
+            onFilter();
+          } }), v);
+        })));
+    } else {
+      labelEl = h("label", { for: id }, c.name);
+      ctl = h("input", { type: "text", id, placeholder: "contiene…", oninput: e => { F[c.name] = e.target.value; onFilter(); } });
+    }
+    c.box = h("div", { class: "f" }, labelEl, ctl);
+    box.append(c.box);
+  });
+}
+
+function resetFilters() {
+  initFilterState();
+  $("#q").value = "";
+  buildFilters();
+  onFilter();
+}
+
+function onFilter() {
+  M.cols.forEach(c => c.box && c.box.classList.toggle("on", filterActive(c)));
+  filtered = M.rows.filter(matches);
+  sel = new Set(filtered.map(r => r.id));   // dopo ogni filtro, tutte le righe visibili sono selezionate
+  page = 1; cellSel = null;
+  renderList(); renderMatrix();
+}
+
+/* ---------- Lista ---------- */
+function renderList() {
+  const [c0, c1] = M.cols;
+  const items = $("#items");
+  items.replaceChildren();
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  page = Math.min(page, pages);
+  const slice = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  $("#selCount").textContent = `${sel.size} selezionate su ${filtered.length} visibili (${M.rows.length} totali)`;
+  if (!filtered.length) {
+    items.replaceWith(h("ul", { class: "items", id: "items" }));
+    $("#items").append(h("li", {}, h("span"), h("div", { class: "empty" }, "Nessuna specie corrisponde ai filtri.")));
+    $("#pager").replaceChildren();
+    return;
+  }
+  slice.forEach(r => {
+    const chips = [];
+    M.cols.slice(2).forEach(c => {
+      const v = r.v[c.name];
+      if (v === "") return;
+      if (c.type === "bool") { if (r.b[c.name]) chips.push(h("span", { class: "chip yes" }, c.name)); }
+      else chips.push(h("span", { class: "chip" }, c.name + ": ", h("b", {}, v)));
+    });
+    const id = "chk" + r.id;
+    items.append(h("li", { class: sel.has(r.id) ? "" : "off" },
+      h("input", { type: "checkbox", id, checked: sel.has(r.id), "aria-label": "Seleziona " + r.v[c0.name], onchange: e => {
+        if (e.target.checked) sel.add(r.id); else sel.delete(r.id);
+        cellSel = null; renderList(); renderMatrix();
+      } }),
+      h("label", { for: id },
+        h("div", {}, h("span", { class: "sci" }, r.v[c0.name]), c1 ? h("span", { class: "vul" }, r.v[c1.name]) : null),
+        h("div", { class: "chips" }, chips))));
+  });
+  renderPager(pages);
+}
+
+function renderPager(pages) {
+  const p = $("#pager");
+  p.replaceChildren();
+  if (pages <= 1) return;
+  const go = n => () => { page = n; renderList(); };
+  p.append(h("button", { disabled: page === 1, onclick: go(page - 1), "aria-label": "Pagina precedente" }, "‹"));
+  const shown = new Set([1, pages, page - 1, page, page + 1]);
+  let last = 0;
+  [...shown].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b).forEach(n => {
+    if (n - last > 1) p.append(h("span", { class: "sub" }, "…"));
+    p.append(h("button", { class: n === page ? "cur" : "", onclick: go(n), "aria-current": n === page ? "page" : null }, n));
+    last = n;
+  });
+  p.append(h("button", { disabled: page === pages, onclick: go(page + 1), "aria-label": "Pagina successiva" }, "›"));
+}
+
+/* ---------- Matrice ---------- */
+function buildAxis(col, rows) {
+  const n = col.name;
+  let keyOf, order;
+  if (col.type === "bool") {
+    keyOf = r => r.b[n] === true ? "Sì" : r.b[n] === false ? "No" : EMPTY;
+    order = ["Sì", "No", EMPTY];
+  } else if (col.type === "num") {
+    const d = [...new Set(rows.map(r => r.n[n]).filter(x => x != null))].sort((a, b) => a - b);
+    if (d.length <= 12) {
+      keyOf = r => r.n[n] == null ? EMPTY : String(r.n[n]);
+      order = d.map(String).concat(EMPTY);
+    } else {
+      const lo = d[0], hi = d[d.length - 1], k = 6, w = (hi - lo) / k;
+      const lab = i => fmt(lo + i * w) + "–" + fmt(i === k - 1 ? hi : lo + (i + 1) * w);
+      keyOf = r => { const x = r.n[n]; return x == null ? EMPTY : lab(Math.min(k - 1, Math.floor((x - lo) / w))); };
+      order = [...Array(k)].map((_, i) => lab(i)).concat(EMPTY);
+    }
+  } else {
+    keyOf = r => r.v[n] || EMPTY;
+    order = col.values.concat(EMPTY);
+  }
+  const present = new Set(rows.map(keyOf));
+  return { keyOf, labels: order.filter(l => present.has(l)) };
+}
+
+function renderMatrix() {
+  const mx = $("#matrix"), det = $("#cellDetail");
+  const rows = filtered.filter(r => sel.has(r.id));
+  $("#matInfo").textContent = `${rows.length} specie selezionate`;
+  mx.replaceChildren(); $("#legend").textContent = "";
+  if (!rows.length) { mx.append(h("div", { class: "empty" }, "Nessuna specie selezionata. Spunta almeno una riga nella lista.")); det.replaceChildren(); return; }
+  const cy = M.cols.find(c => c.name === $("#axY").value), cx = M.cols.find(c => c.name === $("#axX").value);
+  const ay = buildAxis(cy, rows), ax = buildAxis(cx, rows);
+  const cells = new Map();
+  rows.forEach(r => {
+    const k = ax.keyOf(r) + "\u0001" + ay.keyOf(r);
+    (cells.get(k) || cells.set(k, []).get(k)).push(r);
+  });
+  let max = 0; cells.forEach(v => { max = Math.max(max, v.length); });
+  const colTot = l => rows.filter(r => ax.keyOf(r) === l).length;
+  const rowTot = l => rows.filter(r => ay.keyOf(r) === l).length;
+  const thead = h("thead", {}, h("tr", {},
+    h("th", { class: "corner" }, `${cy.name} ↓  ${cx.name} →`),
+    ax.labels.map(l => h("th", { scope: "col" }, l)),
+    h("th", { class: "tot", scope: "col" }, "Tot.")));
+  const tbody = h("tbody", {}, ay.labels.map(yl => h("tr", {},
+    h("th", { scope: "row" }, yl),
+    ax.labels.map(xl => {
+      const list = cells.get(xl + "\u0001" + yl) || [];
+      const n = list.length, ratio = n / max;
+      const on = cellSel && cellSel.x === xl && cellSel.y === yl;
+      const btn = h("button", {
+        class: (n === 0 ? "zero " : "") + (ratio > 0.5 ? "hi " : "") + (on ? "sel" : ""),
+        style: n ? `background: color-mix(in srgb, var(--accent) ${Math.round(12 + 78 * ratio)}%, transparent)` : null,
+        title: n ? list.map(r => r.v[M.cols[0].name]).join(", ") : null,
+        "aria-label": `${cy.name} ${yl}, ${cx.name} ${xl}: ${n}`,
+        disabled: n === 0,
+        onclick: () => { cellSel = { x: xl, y: yl, list }; renderMatrix(); }
+      }, n || "·");
+      return h("td", {}, btn);
+    }),
+    h("td", { class: "tot" }, rowTot(yl)))));
+  const tfoot = h("tfoot", {}, h("tr", {}, h("th", { class: "tot", scope: "row" }, "Tot."),
+    ax.labels.map(l => h("td", { class: "tot" }, colTot(l))), h("td", { class: "tot" }, rows.length)));
+  mx.append(h("table", { class: "m" }, thead, tbody, tfoot));
+  $("#legend").textContent = "Ogni cella conta le specie selezionate con quella coppia di valori. Clicca una cella per vedere i nomi." +
+    (cy.type === "num" || cx.type === "num" ? " Le colonne numeriche con molti valori sono raggruppate in 6 fasce." : "");
+  det.replaceChildren();
+  if (cellSel) {
+    const [c0, c1] = M.cols;
+    det.append(h("h3", {}, `${cy.name}: ${cellSel.y} · ${cx.name}: ${cellSel.x} (${cellSel.list.length})`),
+      h("ul", {}, cellSel.list.map(r => h("li", {}, h("span", { class: "sci" }, r.v[c0.name]), c1 ? " – " + r.v[c1.name] : ""))));
+  }
+}
+
+function setupAxes() {
+  const dims = M.cols.filter(c => c.type !== "text");
+  const fill = s => { s.replaceChildren(...dims.map(c => h("option", { value: c.name }, c.name))); };
+  fill($("#axX")); fill($("#axY"));
+  const find = re => dims.find(c => re.test(c.name));
+  const few = dims.filter(c => c.type === "bool" || (c.type === "cat" && c.values.length <= 8));
+  const x = find(/fotoperiodo/i) || few[0] || dims[0];
+  const y = find(/numero.*foglie|n\.?\s*foglie/i) || few.find(c => c !== x) || dims.find(c => c !== x) || x;
+  $("#axX").value = x.name; $("#axY").value = y.name;
+}
+
+/* ---------- Caricamento ---------- */
+function setStatus(msg, err) { const s = $("#status"); s.textContent = msg; s.className = "status" + (err ? " err" : ""); }
+
+function loadTable(table, label) {
+  M = buildModel(table);
+  initFilterState();
+  $("#q").value = "";
+  buildFilters();
+  setupAxes();
+  $("#datasetInfo").textContent = `${label} · ${M.rows.length} specie · ${M.cols.length} colonne`;
+  onFilter();
+}
+
+function sheetToCsvUrl(url) {
+  const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (!m) throw new Error("Link non valido: deve contenere /d/<id del foglio>.");
+  const g = url.match(/[?#&]gid=(\d+)/);
+  return `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${g ? "&gid=" + g[1] : ""}`;
+}
+
+async function loadSheet(url) {
+  setStatus("Caricamento in corso…");
+  try {
+    const res = await fetch(sheetToCsvUrl(url));
+    if (!res.ok) throw new Error("Il foglio non è accessibile (HTTP " + res.status + "). Condividilo con \"chiunque abbia il link\" o pubblicalo sul web.");
+    const text = await res.text();
+    if (/^\s*<(!doctype|html)/i.test(text)) throw new Error("Google ha risposto con una pagina di accesso: il foglio non è condiviso pubblicamente.");
+    loadTable(parseCSV(text), "Google Sheet");
+    try { localStorage.setItem("atlante-sheet", url); } catch (e) {}
+    setStatus("Dati caricati dal foglio.");
+    $("#srcPanel").open = false;
+  } catch (e) {
+    const net = e instanceof TypeError;
+    setStatus(net ? "Impossibile raggiungere Google Sheets da questa pagina (rete o restrizioni del browser). Carica il file CSV, oppure apri la pagina dal tuo sito." : e.message, true);
+    $("#srcPanel").open = true;
+    throw e;
+  }
+}
+
+$("#btnLoad").addEventListener("click", () => { const u = $("#sheetUrl").value.trim(); if (u) loadSheet(u).catch(() => {}); });
+$("#btnDemo").addEventListener("click", () => { loadTable(parseCSV(DEMO_CSV), "Elenco iniziale"); setStatus("Elenco iniziale caricato."); });
+$("#fileCsv").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { try { loadTable(parseCSV(t), f.name); setStatus("File caricato: " + f.name); $("#srcPanel").open = false; } catch (err) { setStatus(err.message, true); } });
+});
+$("#q").addEventListener("input", e => { Q = e.target.value.trim(); onFilter(); });
+$("#btnReset").addEventListener("click", resetFilters);
+$("#btnToggleFilters").addEventListener("click", e => {
+  const box = $("#filters"); box.hidden = !box.hidden;
+  e.currentTarget.setAttribute("aria-expanded", String(!box.hidden));
+});
+$("#btnAll").addEventListener("click", () => { sel = new Set(filtered.map(r => r.id)); cellSel = null; renderList(); renderMatrix(); });
+$("#btnNone").addEventListener("click", () => { sel = new Set(); cellSel = null; renderList(); renderMatrix(); });
+$("#axX").addEventListener("change", () => { cellSel = null; renderMatrix(); });
+$("#axY").addEventListener("change", () => { cellSel = null; renderMatrix(); });
+
+/* Avvio: foglio predefinito, altrimenti ultimo foglio usato, altrimenti dati di esempio */
+(function start() {
+  let saved = "";
+  try { saved = localStorage.getItem("atlante-sheet") || ""; } catch (e) {}
+  const url = DEFAULT_SHEET_URL || saved;
+  loadTable(parseCSV(DEMO_CSV), "Elenco iniziale");
+  if (url) { $("#sheetUrl").value = url; loadSheet(url).catch(() => {}); }
+})();
+</script>
+<script src="../track.js"></script>
+</body>
+</html>

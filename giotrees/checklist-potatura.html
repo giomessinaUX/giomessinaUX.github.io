@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NXX9NC6J');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-list potatura faggio</title>
+<meta name="claude:search" content="Check-list di cantiere interattiva per una potatura di contenimento di Fagus sylvatica. Si compilano i dati di committente, data, preventivo, responsabile e GPS, poi si spuntano le attività divise in fasi a fisarmonica. Utile come scheda lavoro di arboricoltura o piano di intervento.">
+<style>
+:root{--bg:#f3f4ef;--card:#fff;--ink:#1d261f;--mut:#667066;--line:#d9ddd3;--acc:#2f6b43;--soft:#e6efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#141815;--card:#1d231f;--ink:#e9ede7;--mut:#9ba59b;--line:#333c35;--acc:#7cc492;--soft:#25332a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 14px 48px}
+input,textarea,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXX9NC6J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<style>
+.gt-top{max-width:var(--gt-w,960px);margin:0 auto;padding:12px 16px 0;box-sizing:border-box}
+.gt-back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;color:inherit;text-decoration:none;font:500 14px/1.2 system-ui,sans-serif}
+.gt-back:hover{border-color:currentColor}
+@media print{.gt-top{display:none}}
+</style>
+<nav class="gt-top" style="--gt-w:720px"><a class="gt-back" href="./">← GioTrees</a></nav>
+<main>
+
+<style>
+h1{font-size:1.45rem;margin:0 0 2px}h1 em{color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);table-layout:fixed}
+caption{text-align:left;font-weight:700;padding:0 0 6px}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:middle}
+th{width:38%;font-weight:600;font-size:.9rem;background:var(--soft)}
+td input{width:100%;border:0;background:transparent;padding:8px 0;min-width:0}
+td a[hidden]{display:none!important}
+td a{color:var(--acc);font-size:.9rem;display:inline-block;padding:2px 0 4px}
+</style>
+<h1>Potatura di contenimento · <em>Fagus sylvatica</em></h1>
+<p class="sub">Scheda intervento e check-list di cantiere</p>
+<table>
+<caption>Dati del cantiere (esempio)</caption>
+<tr><th>Committente</th><td><input data-f="committente" placeholder="Nome / ragione sociale" aria-label="Committente"></td></tr>
+<tr><th>Indirizzo cantiere</th><td><input data-f="indirizzo" placeholder="Via, comune" aria-label="Indirizzo cantiere"></td></tr>
+<tr><th>Contatto committente</th><td><input data-f="contatto" placeholder="Telefono o email" aria-label="Contatto committente"></td></tr>
+<tr><th>Data esecuzione prevista</th><td><input type="date" data-f="data" aria-label="Data esecuzione prevista"></td></tr>
+<tr><th>Preventivo</th><td><input data-f="preventivo" placeholder="N° e importo €" aria-label="Preventivo"></td></tr>
+<tr><th>Responsabile struttura</th><td><input data-f="resp" placeholder="Nome e cognome" aria-label="Nome responsabile struttura"></td></tr>
+<tr><th>Telefono responsabile</th><td><input type="tel" data-f="tel" placeholder="Numero" aria-label="Telefono responsabile"><a id="call" hidden data-track="chiama" data-track-private>Chiama</a></td></tr>
+<tr><th>Posizione GPS</th><td><input data-f="gps" placeholder="es. 45.60000, 9.27000" aria-label="Coordinate GPS"><a id="map" target="_blank" rel="noopener" hidden data-track="mappa" data-track-private>Apri in Google Maps</a></td></tr>
+<tr><th>Intervento</th><td>Potatura di contenimento di <em>Fagus sylvatica</em> (faggio)</td></tr>
+</table>
+
+<style>
+.bar{margin:20px 0 12px}
+.bar progress{width:100%;height:10px;accent-color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span:first-child::before{content:"▸ ";color:var(--acc)}
+details[open] summary span:first-child::before{content:"▾ "}
+.n{color:var(--mut);font-weight:400;white-space:nowrap}
+.body{border-top:1px solid var(--line);padding:6px 14px 14px}
+ul{list-style:none;margin:0;padding:0}ul ul{padding-left:30px}
+label.c{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}
+label.c input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+input:checked+span{text-decoration:line-through;color:var(--mut)}
+.group{font-weight:600;padding:9px 0 2px}
+.limit{border:2px solid #c98a1b;border-radius:8px;padding:10px;margin:6px 0}.limit button{margin-top:8px}.limit.late{border-color:#c0392b;background:#c0392b22}
+.who{width:100%;border:1px solid var(--line);border-radius:6px;background:transparent;padding:6px 8px;margin:0 0 4px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:8px;margin-top:10px}
+</style>
+<div class="bar"><div id="tot"></div><progress id="pg" value="0" max="1" aria-label="Avanzamento totale"></progress></div>
+<div id="phases"></div>
+
+<style>
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 14px;cursor:pointer}
+.note{color:var(--mut);font-size:.85rem}
+</style>
+<div class="actions"><button id="copy">Copia riepilogo</button><button id="reset">Azzera spunte</button></div>
+<p class="note" id="msg" aria-live="polite">Dati e spunte restano salvati solo in questo browser, su questo dispositivo.</p>
+<textarea id="out" hidden readonly aria-label="Riepilogo"></textarea>
+</main>
+<script>
+// voce: [id, testo, sottovoci, campo nome]
+const phases=[
+["f1","Fase 1 · Preventiva",[
+ ["permessi","Richiesta permessi",[["comune","Comune"],["lambro","Parco Lambro"],["monza","Parco di Monza"],["breve","Cantiere brevissimo"]]],
+ ["cavo","Richiesta info sul cavo (forse telefonico). Se elettrico, chiedere di togliere la corrente"],
+ ["meteo","Valutazione meteo"],
+ ["ple","Noleggio a freddo PLE 25 m (patente B)"],
+ ["cippn","Noleggio cippatrice"],
+ ["bagni","Chiedere se possiamo usare i bagni della scuola"]]],
+["f2","Fase 2 · Una settimana prima",[["cart1","Posizionare i cartelli (almeno due giorni prima)"]]],
+["fg","Fase 3 · Il giorno prima",[["bancomat","Passare dal bancomat"]]],
+["f3","Fase 4 · Operativa",[
+ ["ritple","Ritirare la PLE"],
+ ["ritcipp","Ritirare la cippatrice"],
+ ["cart2","Impostare i cartelli di delimitazione"],
+ ["posple","Posizionare la PLE"],
+ ["cipp","Impostare la cippatrice"],
+ ["sposta","Occupazione di 30 m per massimo 4 ore: spostare in tempo"],
+ ["evac","Verificare le vie di evacuazione e la posizione per i soccorsi"],
+ ["ruoli","Attribuire i ruoli",[["moviere","Moviere",null,true],["preposto","Preposto",null,true],["quota","Operatore in quota",null,true]]],
+ ["dpi","Indossare i DPI",[["casco","Caschetto (per tutti)"],["taglio","DPI antitaglio"],["visiera","Visiera"],["udito","Otoprotettori (cuffie antirumore o tappi)"],["imbrago","Imbracatura anticaduta EN 361"],["ritenuta","Sistema di ritenuta"]]]]],
+["ff","Fase 5 · Fine lavori",[["risulta","Portare la risulta in discarica"],["rese","Riportare PLE e cippatrice al noleggiatore"]]]
+];
+const KEY="checklist-faggio-v1";
+let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const DEMO={f_committente:"Paolo Stella",f_indirizzo:"Via di Esempio 12, Monza",f_contatto:"paolo.stella@example.com",f_data:"2027-01-20",f_preventivo:"N. 001/2026 · € 1.850 + IVA",f_resp:"Marco Bianchi",f_tel:"000 0000000",f_gps:"45.60200, 9.27300"};
+if(s.f_preventivo==="N. 001/2027 · € 1.850 + IVA")delete s.f_preventivo;
+for(const k in DEMO)if(!(k in s))s[k]=DEMO[k];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
+const leaves=it=>it.flatMap(i=>i[2]?leaves(i[2]):[i]);
+
+function list(items){
+ return el("ul",{},...items.map(([id,text,sub,who])=>{
+  if(sub)return el("li",{},el("div",{className:"group",textContent:text}),list(sub));
+  const cb=el("input",{type:"checkbox",checked:!!s["c_"+id]});
+  cb.onchange=()=>{s["c_"+id]=cb.checked;save();count()};
+  const li=el("li",{},el("label",{className:"c"},cb,el("span",{textContent:text})));
+  if(who){const i=el("input",{className:"who",placeholder:"Nome incaricato",value:s["w_"+id]||""});i.setAttribute("aria-label","Nome "+text);i.oninput=()=>{s["w_"+id]=i.value;save()};li.append(i)}
+  return li}));
+}
+function timer(){
+ const msg=el("div"),b=el("button",{type:"button"}),box=el("div",{className:"limit"},el("strong",{textContent:"⚠ Occupazione: 30 metri, massimo 4 ore"}),msg,b);
+ let armed=0;
+ const hm=t=>new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+ const show=()=>{
+  if(!s.t0){box.classList.remove("late");msg.textContent="Avvia il timer quando occupi lo spazio.";b.textContent="Avvia timer 4 ore";return}
+  const end=s.t0+144e5,m=Math.ceil((end-Date.now())/6e4);
+  box.classList.toggle("late",m<=30);
+  msg.textContent=m>0?"Spostare entro le "+hm(end)+" · restano "+Math.floor(m/60)+" h "+m%60+" min":"TEMPO SCADUTO alle "+hm(end)+": spostare subito.";
+  if(!armed)b.textContent="Azzera timer";
+ };
+ b.onclick=()=>{
+  if(!s.t0)s.t0=Date.now();
+  else if(!armed){b.textContent="Tocca di nuovo per azzerare";armed=setTimeout(()=>{armed=0;show()},4000);return}
+  else{clearTimeout(armed);armed=0;delete s.t0}
+  save();show();
+ };
+ show();setInterval(show,15000);return box;
+}
+phases.forEach(([id,title,items],x)=>{
+ const note=el("textarea",{placeholder:"Note di fase",value:s["n_"+id]||""});
+ note.setAttribute("aria-label","Note "+title);
+ note.oninput=()=>{s["n_"+id]=note.value;save()};
+ const d=el("details",{open:x===0},el("summary",{},el("span",{textContent:title}),el("span",{className:"n",id:"n_"+id})),el("div",{className:"body"},list(items),note));
+ if(id==="f3")d.querySelector(".body").prepend(timer());
+ document.getElementById("phases").append(d);
+});
+function count(){
+ let a=0,b=0;
+ phases.forEach(([id,,items])=>{const l=leaves(items),d=l.filter(i=>s["c_"+i[0]]).length;a+=d;b+=l.length;document.getElementById("n_"+id).textContent=d+"/"+l.length+(d===l.length?" ✓":"")});
+ tot.textContent="Avanzamento: "+a+" di "+b+" attività";pg.max=b;pg.value=a;
+}
+function links(){
+ const t=(s.f_tel||"").replace(/[^\d+]/g,""),c=document.getElementById("call"),m=document.getElementById("map"),g=(s.f_gps||"").trim();
+ c.hidden=!t;c.href="tel:"+t;
+ m.hidden=!g;m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(g);
+}
+document.querySelectorAll("[data-f]").forEach(i=>{const k="f_"+i.dataset.f;i.value=s[k]||"";i.oninput=()=>{s[k]=i.value;save();links()}});
+
+document.getElementById("copy").onclick=async()=>{
+ const r=["POTATURA DI CONTENIMENTO – Fagus sylvatica"];
+ document.querySelectorAll("[data-f]").forEach(i=>r.push(i.getAttribute("aria-label")+": "+(i.value||"-")));
+ const walk=(it,p)=>it.forEach(([id,t,sub])=>{if(sub){r.push(p+t);walk(sub,p+"  ")}else r.push(p+(s["c_"+id]?"[x] ":"[ ] ")+t+(s["w_"+id]?": "+s["w_"+id]:""))});
+ phases.forEach(([id,t,it])=>{r.push("",t);walk(it,"");if(s["n_"+id])r.push("Note: "+s["n_"+id])});
+ const text=r.join("\n");
+ try{await navigator.clipboard.writeText(text);msg.textContent="Riepilogo copiato: ora puoi incollarlo in un messaggio."}
+ catch(e){out.hidden=false;out.value=text;out.select();msg.textContent="Seleziona e copia il testo qui sotto."}
+};
+let armed;
+document.getElementById("reset").onclick=e=>{
+ const b=e.target;
+ if(!armed){b.textContent="Tocca di nuovo per confermare";armed=setTimeout(()=>{armed=0;b.textContent="Azzera spunte"},4000);return}
+ clearTimeout(armed);armed=0;b.textContent="Azzera spunte";
+ Object.keys(s).filter(k=>k.startsWith("c_")).forEach(k=>delete s[k]);save();
+ document.querySelectorAll("#phases input[type=checkbox]").forEach(c=>c.checked=false);count();
+};
+count();links();
+</script>
+<script src="../track.js"></script>
+</body>
+</html>

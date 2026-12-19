@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NXX9NC6J');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Arboricoltore</title>
+<meta name="description" content="Quiz a risposta multipla in italiano per ripassare l'esame di arboricoltore. Si scelgono gli argomenti, si risponde e si vede la spiegazione. Il punteggio resta salvato nel browser e si può azzerare.">
+<style>
+:root{--bg:#f4f5f0;--card:#fff;--tx:#1f2a1f;--mu:#5f6b5c;--ln:#d8ddd0;--ac:#2f6b3a;--ok:#1d7a3a;--okb:#e3f3e6;--no:#b3332b;--nob:#fbe7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#141913;--card:#1d241c;--tx:#e8ede4;--mu:#a3ae9e;--ln:#333d31;--ac:#8fce8a;--ok:#7fd597;--okb:#1c3524;--no:#ff9d94;--nob:#3d2220}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 12px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px}
+#score{font-size:1.6rem;font-weight:700}.mu{color:var(--mu);font-size:.9rem}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac);width:0}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#chips button{font-size:.85rem;padding:5px 11px;border-radius:99px}
+#chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--card)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:2px 10px}
+#q{font-size:1.15rem;font-weight:600;margin:12px 0}
+#ans button{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg)}
+#ans button:disabled{cursor:default;opacity:1}
+#ans button.ok{background:var(--okb);border-color:var(--ok);border-width:2px}
+#ans button.no{background:var(--nob);border-color:var(--no);border-width:2px}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:5px 0;border-top:1px solid var(--ln)}td+td{text-align:right;white-space:nowrap;padding-left:10px}
+summary{cursor:pointer;font-weight:600}
+.add{display:block;text-align:center;margin:0 0 14px;padding:12px;border:1px dashed var(--ac);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none}.add:hover{background:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{flex:1 1 180px}
+#wrong[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--card)}
+button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXX9NC6J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<style>
+.gt-top{max-width:var(--gt-w,960px);margin:0 auto;padding:12px 16px 0;box-sizing:border-box}
+.gt-back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;color:inherit;text-decoration:none;font:500 14px/1.2 system-ui,sans-serif}
+.gt-back:hover{border-color:currentColor}
+@media print{.gt-top{display:none}}
+</style>
+<nav class="gt-top" style="--gt-w:720px"><a class="gt-back" href="./">← GioTrees</a></nav>
+<main>
+<h1>🌳 Quiz Arboricoltore – Lombardia</h1>
+<section class="card" aria-live="polite">
+<div class="row"><div><div id="score">0 / 0</div><div class="mu" id="pct">Nessuna risposta ancora</div></div></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="mu" id="warn"></div>
+</section>
+<section class="card"><label class="row" style="justify-content:flex-start"><strong>Domande</strong>
+<select id="srcSel" style="font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;flex:1;min-width:200px">
+<option value="foglio">Domande del foglio online</option>
+<option value="claude">Domande di Claude</option>
+<option value="tutte">Tutte le domande</option>
+</select></label>
+<div class="mu" id="src" aria-live="polite" style="margin-top:8px"></div></section>
+<div id="chips" role="group" aria-label="Argomenti"></div>
+<section class="card">
+<div class="row"><span class="tag" id="tag"></span><span class="mu" id="seen"></span></div>
+<div id="q"></div><div class="mu" id="by"></div>
+<div id="ans"></div>
+<div id="exp" aria-live="polite"></div>
+<div class="row" style="margin-top:12px"><span class="mu">Tasti 1–4 per rispondere, Invio per proseguire</span><button id="next">Salta</button></div>
+</section>
+<a class="add" href="https://docs.google.com/forms/d/e/1FAIpQLSf3zpduueHg9GLJrSrzIQEznnRhOK___EoDr8ydwFyMwr5VAA/viewform" target="_blank" rel="noopener">＋ Aggiungi una domanda</a>
+<details class="card"><summary>Statistiche per argomento</summary><table id="tab"></table></details>
+<section class="card tools" aria-label="Strumenti">
+<button id="reset">Azzera punteggi</button>
+<button id="reload">Aggiorna le domande</button>
+<button id="wrong" aria-pressed="false">Solo domande sbagliate</button>
+</section>
+<p class="mu">Domande di studio non ufficiali, basate sulle competenze del profilo 1.17 Arboricoltore del QRSP di Regione Lombardia. Verifica norme e protocolli sul materiale del tuo corso.</p>
+</main>
+<script>
+// Le domande si leggono dal foglio a ogni apertura: per aggiungerne basta il modulo, non serve toccare il codice.
+const SHEET_ID='1tfgWLwKH3MgcqvKvG8-FaZN8LkJZlct5tmoaxq4v1mU';
+const KEY='quizArbo.v1',$=i=>document.getElementById(i);
+const CACHE='quizArbo.sheet';
+const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+// Le colonne si riconoscono dall'intestazione, non dalla posizione:
+// "domanda", "corretta", tre colonne "non corretta"/"errata", "categoria"/"argomento"/"hashtag",
+// "nome"/"autore", "spiegazione" (facoltative le ultime tre). Le altre colonne (es. data del modulo) sono ignorate.
+// Se le intestazioni non si riconoscono, vale l'ordine A domanda, B corretta, C D E errate, F autore, G hashtag, H spiegazione.
+function columns(cols){
+  const L=cols.map(c=>norm(c.label||'')),find=(...k)=>L.findIndex(l=>k.some(x=>l.includes(x)));
+  const ko=L.map((l,i)=>/noncorrett|errat|sbagliat/.test(l)?i:-1).filter(i=>i>=0);
+  const m={q:find('domanda'),ok:L.findIndex(l=>l.includes('corrett')&&!l.includes('noncorrett')),ko,
+    tag:find('categoria','argomento','hashtag','tag'),by:find('nome','autore'),exp:find('spiegazione')};
+  return m.q<0||m.ok<0||ko.length<3?{q:0,ok:1,ko:[2,3,4],by:5,tag:6,exp:7}:m;
+}
+function parse(table){
+  const out=[],names={},m=columns(table.cols);let bad=0;
+  for(const r of table.rows){
+    const v=i=>i<0||!r.c[i]?'':String(r.c[i].f??r.c[i].v??'').trim();
+    const q=v(m.q),ok=v(m.ok),ko=m.ko.slice(0,3).map(v);
+    if(!q&&!ok&&!ko.some(Boolean))continue;
+    if(norm(q)==='domanda')continue;
+    if(!q||!ok||ko.some(x=>!x)||new Set([ok,...ko]).size<4){bad++;continue}
+    const raw=v(m.tag).split(/[\s,;]*#/).filter(Boolean)[0]||'Senza tag',k=norm(raw);
+    const tag=names[k]=names[k]||raw.trim();
+    out.push({tag,q,ok,ko,by:v(m.by),exp:v(m.exp)});
+  }
+  return {out,bad};
+}
+function jsonp(id){
+  return new Promise((res,rej)=>{
+    const fn='gs'+Date.now(),s=document.createElement('script');
+    const end=()=>{clearTimeout(t);delete window[fn];s.remove()};
+    const t=setTimeout(()=>{end();rej('foglio non raggiungibile')},10000);
+    window[fn]=d=>{end();d.status==='error'?rej('foglio non leggibile'):res(d.table)};
+    s.onerror=()=>{end();rej('foglio non raggiungibile o non pubblico')};
+    s.src='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?headers=1&tqx=responseHandler:'+fn+'&_='+Date.now();
+    document.head.append(s);
+  });
+}
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let ALL=[],TAGS=[],turn=0,wrongOnly=false;
+function use(list){
+  ALL=list.map(x=>({...x,id:x.tag+'|'+x.q}));
+  const found=[...new Set(ALL.map(x=>x.tag))];
+  TAGS=found.sort((a,b)=>a.localeCompare(b,'it'));
+}
+// carica le domande dalla fonte scelta nel menu; i punteggi non vengono toccati
+const SRC='quizArbo.src',n=k=>k+(k===1?' domanda':' domande');
+// domande di Claude: file CSV accanto alla pagina, letto solo quando serve
+function csvTable(text){
+  const rows=[];let row=[],cur='',q=false;
+  text=text.replace(/^\ufeff/,'');
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}
+    else cur+=c}
+  if(cur||row.length){row.push(cur);rows.push(row)}
+  // stesso formato del foglio Google, così vale la stessa lettura delle colonne
+  return {cols:rows[0].map(label=>({label})),rows:rows.slice(1).map(r=>({c:r.map(v=>({v}))}))};
+}
+async function claude(){const r=await fetch('domande-foglio.csv');if(!r.ok)throw 'file non trovato';return parse(csvTable(await r.text())).out}
+async function foglio(){
+  try{
+    const {out,bad}=parse(await jsonp(SHEET_ID));
+    if(!out.length)throw 'nessuna riga valida';
+    write(CACHE,JSON.stringify({u:SHEET_ID,out}));
+    return {out,msg:n(out.length)+' dal foglio online'+(bad?' ('+bad+' righe incomplete o doppie ignorate)':'')};
+  }catch(err){
+    let c=null;try{c=JSON.parse(read(CACHE))}catch(e){}
+    if(c&&c.u===SHEET_ID&&c.out.length)return {out:c.out,msg:'foglio non raggiungibile ('+err+'), uso l’ultima copia salvata: '+n(c.out.length)};
+    return {out:[],msg:'foglio non raggiungibile ('+err+')'};
+  }
+}
+// carica le domande dalla fonte scelta nel menu; i punteggi non vengono toccati
+async function load(){
+  const f=$('srcSel').value,parti=[];let all=[];
+  $('src').textContent='Carico le domande…';
+  if(f!=='foglio'){try{const c=await claude();all=all.concat(c);parti.push(n(c.length)+' di Claude')}catch(e){parti.push('domande di Claude non disponibili ('+e+')')}}
+  if(f!=='claude'){const r=await foglio();all=all.concat(r.out);parti.push(r.msg)}
+  use(all);
+  $('src').textContent=parti.join(' · ')+(all.length?'':'. Riprova con “Aggiorna le domande”.');
+  sel=new Set([...sel].filter(t=>TAGS.includes(t)));turn=0;cur=null;chips();show();
+}
+let st={tot:0,right:0,tags:{},q:{}},sel=new Set(),cur,done=false,opts=[],armed;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){$('warn').textContent='Questo browser non permette il salvataggio: i punteggi si perderanno alla chiusura.'}}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(n,t)=>{const e=document.createElement(n);e.textContent=t;return e};
+const inTags=x=>!sel.size||sel.has(x.tag);
+// domande disponibili: quelle mai affrontate, oppure (modalità "solo sbagliate") quelle sbagliate l'ultima volta
+const eligible=x=>{const h=st.q[x.id];return wrongOnly?!!h&&!h.ok:!h};
+const pool=()=>ALL.filter(x=>inTags(x)&&eligible(x));
+function pick(){
+  // un argomento alla volta, a rotazione, tra quelli che hanno ancora domande disponibili
+  const P=pool();if(!P.length)return null;
+  const active=TAGS.filter(t=>P.some(x=>x.tag===t)),tag=active[turn++%active.length];
+  let p=P.filter(x=>x.tag===tag);
+  if(cur){const o=P.filter(x=>x.id!==cur.id);if(o.length)p=p.filter(x=>x.id!==cur.id).length?p.filter(x=>x.id!==cur.id):o}
+  return p[Math.random()*p.length|0];
+}
+function show(){
+  cur=pick();done=false;opts=[];
+  $('exp').textContent='';$('by').textContent='';
+  if(!cur){
+    $('tag').textContent='';
+    $('q').textContent=!ALL.length?'Nessuna domanda caricata.'
+      :wrongOnly?'Nessuna domanda sbagliata da ripassare'+(sel.size?' negli argomenti scelti':'')+'. 🎉'
+      :'Hai affrontato tutte le domande'+(sel.size?' degli argomenti scelti':'')+'. Ripassa le sbagliate o azzera i punteggi per ricominciare.';
+    $('ans').replaceChildren();$('next').hidden=true;stats();return;
+  }
+  $('next').hidden=false;
+  opts=shuffle([cur.ok,...cur.ko]);
+  $('tag').textContent=cur.tag;$('q').textContent=cur.q;$('by').textContent=cur.by?'Domanda di '+cur.by:'';$('next').textContent='Salta';
+  $('ans').replaceChildren(...opts.map((o,i)=>{const b=el('button',(i+1)+'. '+o);b.onclick=()=>answer(i);return b}));
+  stats();
+}
+function answer(i){
+  if(done||!cur||!opts[i])return;done=true;
+  const good=opts[i]===cur.ok;
+  st.tot++;st.right+=good;
+  const t=st.tags[cur.tag]||(st.tags[cur.tag]={tot:0,right:0});t.tot++;t.right+=good;
+  const h=st.q[cur.id]||{n:0};st.q[cur.id]={n:h.n+1,ok:good};
+  // se sbagli si segna la tua risposta e si mostra anche quella giusta, con la spiegazione
+  [...$('ans').children].forEach((b,k)=>{b.disabled=true;
+    if(k===i&&!good){b.classList.add('no');b.textContent+=' ✗'}
+    else if(opts[k]===cur.ok){b.classList.add('ok');b.textContent+=' ✓'}});
+  $('exp').replaceChildren(el('strong',good?'Corretto. ':'Sbagliato. '),document.createTextNode(good?cur.exp||'':'La risposta giusta è: '+cur.ok+'.'+(cur.exp?' '+cur.exp:'')+' La ritroverai tra le domande sbagliate.'));
+  $('next').textContent='Prossima →';
+  save();stats();$('next').focus();
+}
+function stats(){
+  $('score').textContent=st.right+' / '+st.tot;
+  const p=st.tot?Math.round(100*st.right/st.tot):0;
+  $('pct').textContent=st.tot?'risposte giuste sul totale date ('+p+'%)':'Nessuna risposta ancora';
+  $('fill').style.width=p+'%';
+  const sc=ALL.filter(inTags),fatte=sc.filter(x=>st.q[x.id]).length,sb=sc.filter(x=>st.q[x.id]&&!st.q[x.id].ok).length;
+  $('seen').textContent=wrongOnly?'Da ripassare: '+sb:'Affrontate '+fatte+' di '+sc.length;
+  $('wrong').textContent=wrongOnly?'Torna alle domande nuove':'Solo domande sbagliate ('+sb+')';
+  $('wrong').setAttribute('aria-pressed',wrongOnly);
+  $('tab').replaceChildren(...TAGS.map(t=>{const s=st.tags[t]||{tot:0,right:0},r=el('tr','');r.append(el('td',t),el('td',s.tot?s.right+' / '+s.tot+' ('+Math.round(100*s.right/s.tot)+'%)':'–'));return r}));
+}
+function chips(){
+  $('chips').replaceChildren(...['Tutti',...TAGS].map(t=>{const b=el('button',t);b.setAttribute('aria-pressed',t==='Tutti'?!sel.size:sel.has(t));b.onclick=()=>{if(t==='Tutti')sel.clear();else sel.has(t)?sel.delete(t):sel.add(t);turn=0;chips();show()};return b}));
+}
+function disarm(){clearTimeout(armed);armed=0;$('reset').textContent='Azzera punteggi'}
+$('reset').onclick=()=>{
+  if(!armed){$('reset').textContent='Confermi? Clicca di nuovo';armed=setTimeout(disarm,4000);return}
+  disarm();st={tot:0,right:0,tags:{},q:{}};
+  try{localStorage.removeItem(KEY);localStorage.removeItem(CACHE)}catch(e){}
+  wrongOnly=false;cur=null;turn=0;show();
+};
+$('reload').onclick=load;
+$('srcSel').onchange=()=>{write(SRC,$('srcSel').value);wrongOnly=false;load()};
+$('wrong').onclick=()=>{wrongOnly=!wrongOnly;turn=0;cur=null;show()};
+$('next').onclick=show;
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+  if(e.key>='1'&&e.key<='4')answer(e.key-1);
+  else if(e.key==='Enter'&&done&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY')show();
+});
+$('srcSel').value=['claude','tutte'].includes(read(SRC))?read(SRC):'foglio';
+load();
+</script>
+<script src="../track.js"></script>
+</body>
+</html>
